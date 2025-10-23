@@ -68,7 +68,7 @@ const Login = () => {
   };
 
   return (
-    <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mx-auto mt-50">
+    <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mx-auto m-20">
       <h1 className="text-xl mx-auto font-bold">Login now!</h1>
       <div className="card-body">
         <form onSubmit={handallogin}>

@@ -9,15 +9,15 @@ import { Toaster } from "react-hot-toast";
 const Layouts = () => {
  
   return (
-    <div className="bg-blue-50">
+    <div className="bg-blue-50 w-11/12 flex-col mx-auto">
       <Toaster position="top-center" reverseOrder={false} />
-      <header className="w-11/12 mx-auto bg-blue-50">
+      <header className=" mx-auto bg-blue-50 flex-1">
         <Navbar></Navbar>
       </header>
-      <main className="bg-blue-50 ">
-       <Outlet></Outlet>
+      <main className="bg-blue-50 flex-1">
+        <Outlet></Outlet>
       </main>
-      <footer className="bg-blue-50">
+      <footer className="bg-blue-50 flex-1">
         <Footer></Footer>
       </footer>
       <Toaster />

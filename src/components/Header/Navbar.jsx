@@ -1,11 +1,11 @@
 import React, { useContext } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../AouthContex/AouthContex";
 import "./Navbar.css";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
-
+  const navigate = useNavigate();
   const links = (
     <>
       <li>
@@ -39,10 +39,14 @@ const Navbar = () => {
     </>
   );
 
-  const handleLogout = () => logOut();
+  const handleLogout = () =>
+    logOut().then((result) => {
+      console.log(result)
+      navigate("/");
+    });
 
   return (
-    <div className="navbar bg-base-100 shadow-md sticky top-0 z-50 px-4">
+    <div className="navbar bg-blue-100 shadow-md sticky top-0 z-50 px-4">
       {/* Navbar Start */}
       <div className="navbar-start">
         {/* Dropdown for Mobile */}

@@ -4,7 +4,7 @@ import { getAuth, updateProfile } from "firebase/auth";
 
 const MyProfile = () => {
   const { user } = useContext(AuthContext);
-  console.log(user);
+
 
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(user?.displayName || "");
