@@ -12,7 +12,7 @@ const Home = () => {
 
   return (
     <div>
-      <section className="w-11/12 mx-auto ">
+      <section className="w-11/12 mx-auto pt-5 ">
         <HeroSlider></HeroSlider>
       </section>
       <section className="pt-20">
