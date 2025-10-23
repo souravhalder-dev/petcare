@@ -151,12 +151,10 @@ const Register = () => {
 
         <div>
           <p>
-            Already have an account? <Link to="/login">Login page</Link>
+            Already have an account? <Link to="/login">Login Plz</Link>
           </p>
         </div>
       </div>
-
-     
     </div>
   );
 };

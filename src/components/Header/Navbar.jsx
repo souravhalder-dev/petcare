@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../AouthContex/AouthContex";
 import "./Navbar.css";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
@@ -39,11 +40,17 @@ const Navbar = () => {
     </>
   );
 
-  const handleLogout = () =>
-    logOut().then((result) => {
-      console.log(result)
+  const handleLogout = async () => {
+    try {
+      const name = user?.displayName || user?.email || "User";
+      await logOut(); 
+      toast.success(`Logout ${name}.`);
       navigate("/");
-    });
+    } catch (err) {
+      console.error("Logout failed:", err);
+      toast.error(err?.message || "Logout failed");
+    }
+  };
 
   return (
     <div className="navbar bg-blue-100 shadow-md sticky top-0 z-50 px-4">
@@ -94,12 +101,18 @@ const Navbar = () => {
       <div className="navbar-end flex items-center gap-3">
         {user && (
           <Link to="/myprofile" className="flex items-center gap-2 mr-2">
-            <img
-              className="w-8 h-8 rounded-full border border-gray-300"
-              src={user.photoURL}
-              alt="User"
-            />
-            <span className="hidden sm:inline font-semibold text-gray-700">
+            <div className="relative group">
+              <img
+                className="w-8 h-8 rounded-full border border-gray-300 object-cover"
+                src={user.photoURL}
+                alt={user.displayName || user.email}
+                aria-label={user.displayName || user.email}
+              />
+              <span className="absolute top-full left-1/2 -translate-x-1/2 mt-2 hidden whitespace-nowrap rounded bg-black px-2 py-1 text-xs text-white group-hover:block">
+                {user.displayName || user.email}
+              </span>
+            </div>
+            <span className="hidden sm:inline font-semibold text-gray-700 ">
               {user.displayName}
             </span>
           </Link>
