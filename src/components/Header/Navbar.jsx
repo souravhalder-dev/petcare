@@ -1,95 +1,123 @@
 import React, { useContext } from "react";
-import "./Navbar.css";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../AouthContex/AouthContex";
+import "./Navbar.css";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
+
   const links = (
     <>
       <li>
-        <NavLink to={"/"}>Home</NavLink>
-      </li>
-
-      <li>
-        <NavLink to={"/about"}>About</NavLink>
+        <NavLink to="/" className="hover:text-blue-500 transition-colors">
+          Home
+        </NavLink>
       </li>
       <li>
-        <NavLink to={"/services"}>Services</NavLink>
+        <NavLink to="/about" className="hover:text-blue-500 transition-colors">
+          About
+        </NavLink>
+      </li>
+      <li>
+        <NavLink
+          to="/services"
+          className="hover:text-blue-500 transition-colors"
+        >
+          Services
+        </NavLink>
       </li>
       {user && (
-        <>
-          <li>
-            <NavLink to={"/myprofile"}>My Profile</NavLink>
-          </li>
-        </>
+        <li>
+          <NavLink
+            to="/myprofile"
+            className="hover:text-blue-500 transition-colors"
+          >
+            My Profile
+          </NavLink>
+        </li>
       )}
     </>
   );
 
-  console.log(user);
-  const singOut = () => {
-    logOut();
-  };
+  const handleLogout = () => logOut();
+
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-base-100 shadow-md sticky top-0 z-50 px-4">
+      {/* Navbar Start */}
       <div className="navbar-start">
+        {/* Dropdown for Mobile */}
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
+              className="h-6 w-6"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
             >
-              {" "}
               <path
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth="2"
-                d="M4 6h16M4 12h8m-8 6h16"
-              />{" "}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             </svg>
           </div>
           <ul
-            tabIndex="-1"
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+            tabIndex={0}
+            className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow"
           >
             {links}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">daisyUI</a>
+
+        {/* Logo / Title */}
+        <Link to="/" className="flex items-center">
+          <p className="btn btn-ghost text-xl md:text-2xl font-bold text-blue-500">
+            Pet Care
+          </p>
+        </Link>
       </div>
+
+      {/* Navbar Center (Desktop Menu) */}
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">{links}</ul>
+        <ul className="menu menu-horizontal px-1 text-lg font-medium">
+          {links}
+        </ul>
       </div>
-      <div className="navbar-end">
-        <div className="mr-4 flex ">
-          {user && (
-            <>
-              <img
-                className="w-[30px] mr-3 h-[30px] rounded-2xl"
-                src={user.photoURL}
-                alt=""
-              />{" "}
+
+      {/* Navbar End (User Section + Buttons) */}
+      <div className="navbar-end flex items-center gap-3">
+        {user && (
+          <Link to="/myprofile" className="flex items-center gap-2 mr-2">
+            <img
+              className="w-8 h-8 rounded-full border border-gray-300"
+              src={user.photoURL}
+              alt="User"
+            />
+            <span className="hidden sm:inline font-semibold text-gray-700">
               {user.displayName}
-            </>
-          )}
-        </div>
-        <div>
-          {user ? (
-            <p onClick={singOut} className="btn">
-              logout
-            </p>
-          ) : (
-            <p>
-              <Link to={"/login"} className="btn">
-                login
-              </Link>{" "}
-            </p>
-          )}
-        </div>
+            </span>
+          </Link>
+        )}
+
+        {user ? (
+          <button
+            onClick={handleLogout}
+            className="btn btn-error btn-sm sm:btn-md"
+          >
+            Logout
+          </button>
+        ) : (
+          <div className="flex gap-2">
+            <Link to="/login" className="btn btn-success btn-sm sm:btn-md">
+              Login
+            </Link>
+            <Link to="/register" className="btn btn-secondary btn-sm sm:btn-md">
+              Register
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

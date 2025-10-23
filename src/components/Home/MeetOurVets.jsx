@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, EffectCoverflow } from "swiper/modules";
 import "swiper/css";
@@ -7,43 +7,39 @@ import "swiper/css/effect-coverflow";
 import "animate.css";
 
 const MeetOurVets = () => {
-  const vets = [
-    {
-      id: 1,
-      name: "Dr. Olivia Benson",
-      specialization: "Small Animal Care Specialist",
-      experience: "8 Years Experience",
-      email: "olivia@pethealthcare.com",
-      image: "https://i.postimg.cc/QM3Z2CfY/vet1.png",
-    },
-    {
-      id: 2,
-      name: "Dr. Ethan Cooper",
-      specialization: "Veterinary Surgeon",
-      experience: "10 Years Experience",
-      email: "ethan@pethealthcare.com",
-      image: "https://i.postimg.cc/NfzhhJ8y/vet2.png",
-    },
-    {
-      id: 3,
-      name: "Dr. Sophia Rivera",
-      specialization: "Exotic Pets & Birds Specialist",
-      experience: "6 Years Experience",
-      email: "sophia@pethealthcare.com",
-      image: "https://i.postimg.cc/fbCsx7hz/vet3.png",
-    },
-    {
-      id: 4,
-      name: "Dr. Liam Carter",
-      specialization: "Nutrition & Wellness Expert",
-      experience: "9 Years Experience",
-      email: "liam@pethealthcare.com",
-      image: "https://i.postimg.cc/0NbC4Mbf/vet4.png",
-    },
-  ];
+  const [vets, setVets] = useState([]); 
+  const [loading, setLoading] = useState(true); 
+  const [error, setError] = useState(null); 
+
+  useEffect(() => {
+    const fetchVetsData = async () => {
+      try {
+        const response = await fetch("/OurVets.json"); 
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+        const result = await response.json();
+        setVets(result); 
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false); 
+      }
+    };
+
+    fetchVetsData();
+  }, []); 
+
+  if (loading) {
+    return <div className="text-center">Loading...</div>;
+  }
+
+  if (error) {
+    return <div className="text-center text-red-500">{error}</div>; 
+  }
 
   return (
-    <section className="relative py-16 bg-gradient-to-b from-sky-50 via-white to-sky-100 overflow-hidden">
+    <section className="relative py-16 bg-gradient-to- from-sky-50 via-white to-sky-100 overflow-hidden">
       {/* Animated background orbs */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-sky-200/40 rounded-full blur-3xl animate-pulse" />
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-sky-300/40 rounded-full blur-3xl animate-pulse" />
@@ -85,7 +81,7 @@ const MeetOurVets = () => {
                   <img
                     src={vet.image}
                     alt={vet.name}
-                    className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
+                    className="md:w-[50%] md:mx-auto w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
                   />
                 </div>
                 <div className="p-6 text-center">

@@ -13,33 +13,40 @@ import { AuthContext } from "./AouthContex";
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true); 
 
   const singUpUser = (email, password) => {
+    setLoading(true);
     return createUserWithEmailAndPassword(auth, email, password);
   };
 
   const singInuser = (email, password) => {
+    setLoading(true);
     return signInWithEmailAndPassword(auth, email, password);
   };
 
   const googleLogin = () => {
+    setLoading(true);
     const provider = new GoogleAuthProvider();
     return signInWithPopup(auth, provider);
   };
 
   const logOut = () => {
+    setLoading(true);
     return signOut(auth);
   };
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      console.log("Current User:", currentUser);
       setUser(currentUser);
+      setLoading(false); 
     });
-    return unsubscribe;
+
+    return () => unsubscribe();
   }, []);
-  //   Reset pass
+
   const resetPass = (email) => {
+    setLoading(true);
     return sendPasswordResetEmail(auth, email);
   };
   const userInfo = {
@@ -49,9 +56,21 @@ const AuthProvider = ({ children }) => {
     logOut,
     user,
     resetPass,
+    loading, 
   };
 
-  return <AuthContext value={userInfo}>{children}</AuthContext>;
+  
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center min-h-screen">
+        <span className="loading loading-spinner loading-lg"></span>
+      </div>
+    );
+  }
+
+  return (
+    <AuthContext.Provider value={userInfo}>{children}</AuthContext.Provider>
+  ); 
 };
 
 export default AuthProvider;

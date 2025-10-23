@@ -5,13 +5,23 @@ import { getAuth } from "firebase/auth";
 // https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
+// const firebaseConfig = {
+//   apiKey: "AIzaSyCxoIf0gJLxnoDFeEQGI6ezMshAE11AX5Y",
+//   authDomain: "assignment-09-cc8f4.firebaseapp.com",
+//   projectId: "assignment-09-cc8f4",
+//   storageBucket: "assignment-09-cc8f4.firebasestorage.app",
+//   messagingSenderId: "182134850975",
+//   appId: "1:182134850975:web:d01c67eeef67252a7069aa",
+// };
+
 const firebaseConfig = {
-  apiKey: "AIzaSyCxoIf0gJLxnoDFeEQGI6ezMshAE11AX5Y",
-  authDomain: "assignment-09-cc8f4.firebaseapp.com",
-  projectId: "assignment-09-cc8f4",
-  storageBucket: "assignment-09-cc8f4.firebasestorage.app",
-  messagingSenderId: "182134850975",
-  appId: "1:182134850975:web:d01c67eeef67252a7069aa",
+  apiKey: import.meta.env.VITE_API_KEY,
+  authDomain: import.meta.env.VITE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_APP_ID,
+  measurementId: import.meta.env.VITE_MEASUREMENT_ID,
 };
 
 // Initialize Firebase

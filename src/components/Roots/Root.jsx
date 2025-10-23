@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter } from "react-router-dom"; 
 import Home from "../Home/Home";
 import Layouts from "../Layouts/Layouts";
 import MyProfile from "../Pages/MyProfile";
@@ -8,50 +8,64 @@ import Login from "../Header/Login";
 import Register from "../Header/Register";
 import PriviteRouts from "../PrivteRoutes/PriviteRouts";
 import ForgotPassword from "../Header/ForgotPassword";
+import ViewDetails from "../Home/ViewDetails";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    Component: Layouts,
+    element: <Layouts />, 
+    id: "root",
+    loader: async () => {
+      const response = await fetch("/pet.json"); 
+      if (!response.ok) {
+        throw new Error("Failed to fetch data");
+      }
+      return response.json(); 
+    },
     children: [
       {
         index: true,
-        loader: () => fetch("./pet.json"),
-
-        Component: Home,
+        element: <Home />, 
       },
       {
-        path: "/services",
-        loader: () => fetch("./pet.json"),
+        path: "services",
         element: (
           <PriviteRouts>
-            <Services></Services>
+            <Services />
           </PriviteRouts>
         ),
       },
       {
-        path: "/myprofile",
+        path: "myprofile",
         element: (
           <PriviteRouts>
-            <MyProfile></MyProfile>
+            <MyProfile />
           </PriviteRouts>
         ),
       },
       {
-        path: "/about",
-        Component: About,
+        path: "about",
+        element: <About />, 
       },
       {
-        path: "/login",
-        Component: Login,
+        path: "login",
+        element: <Login />, 
       },
       {
-        path: "/register",
-        Component: Register,
+        path: "register",
+        element: <Register />, 
       },
       {
-        path: "/forgot-password",
-        element: <ForgotPassword />,
+        path: "forgot-password",
+        element: <ForgotPassword />, 
+      },
+      {
+        path: "services/:serviceId",
+        element: (
+          <PriviteRouts>
+            <ViewDetails />
+          </PriviteRouts>
+        ),
       },
     ],
   },

@@ -1,15 +1,15 @@
 import React from "react";
-import { useLoaderData } from "react-router";
-import ServiceCard from "./ServiceCard"; // ✅ import your service card component
+import { useRouteLoaderData } from "react-router";
+import ServiceCard from "./ServiceCard"; 
 
 const Services = () => {
-  const datas = useLoaderData();
-  console.log(datas);
+  const data = useRouteLoaderData("root");
+  console.log(data);
 
   return (
     <div className="grid md:grid-cols-3 grid-cols-1 gap-4 w-11/12 mx-auto py-8">
-      {datas.map((data) => (
-        <ServiceCard key={data.id} data={data} />
+      {data.map((el) => (
+        <ServiceCard key={el.id} data={el} />
       ))}
     </div>
   );

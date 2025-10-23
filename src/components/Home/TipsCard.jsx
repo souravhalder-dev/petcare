@@ -2,13 +2,13 @@ import React from "react";
 
 
 const TipsCard = ({ tCard }) => {
-  console.log(tCard);
+  
   return (
     <div>
       <div className="card w-full bg-base-100 shadow-sm">
         <div className="card-body">
           <span className="badge badge-xs badge-warning">
-           Dog Tips
+            Tips
           </span>
 
           <div className="flex justify-between">

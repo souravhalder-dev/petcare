@@ -27,7 +27,7 @@ const ForgotPassword = () => {
         toast.success("Reset email sent. Redirecting to Gmail...", {
           position: "top-center",
         });
-        // redirect current tab to Gmail
+       
         setTimeout(() => {
           window.location.href = "https://mail.google.com";
         }, 1000);

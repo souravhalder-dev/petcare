@@ -4,7 +4,10 @@ import Footer from "../Footer/Footer";
 
 import { Toaster } from "react-hot-toast";
 
+
+
 const Layouts = () => {
+ 
   return (
     <div className="bg-blue-50">
       <Toaster position="top-center" reverseOrder={false} />
@@ -12,7 +15,7 @@ const Layouts = () => {
         <Navbar></Navbar>
       </header>
       <main className="bg-blue-50 ">
-        <Outlet></Outlet>
+       <Outlet></Outlet>
       </main>
       <footer className="bg-blue-50">
         <Footer></Footer>
