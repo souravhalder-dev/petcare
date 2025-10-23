@@ -6,7 +6,7 @@ Users can explore **local pet care services**, **winter clothing options**, **gr
 ---
 
 ## 🌐 Live Demo  
-🔗 [Visit the Live Site](https://your-live-url-here.com)
+🔗 [Visit the Live Site](https://petcare-09.netlify.app/))
 
 ---
 
@@ -48,9 +48,4 @@ It helps ensure pets remain comfortable and well-cared for through an interactiv
 
 ---
 
-## 🚀 Getting Started  
 
-### 1️⃣ Clone the Repository  
-```bash
-git clone https://github.com/yourusername/winter-pet-care.git
-cd winter-pet-care
