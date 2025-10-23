@@ -3,6 +3,7 @@ import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
@@ -37,13 +38,17 @@ const AuthProvider = ({ children }) => {
     });
     return unsubscribe;
   }, []);
-
+  //   Reset pass
+  const resetPass = (email) => {
+    return sendPasswordResetEmail(auth, email);
+  };
   const userInfo = {
     singUpUser,
     singInuser,
     googleLogin,
     logOut,
     user,
+    resetPass,
   };
 
   return <AuthContext value={userInfo}>{children}</AuthContext>;

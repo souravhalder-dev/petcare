@@ -1,22 +1,23 @@
-
 import Navbar from "../Header/Navbar";
 import { Outlet } from "react-router";
 import Footer from "../Footer/Footer";
-import { ToastContainer } from "react-toastify";
+
+import { Toaster } from "react-hot-toast";
 
 const Layouts = () => {
   return (
-    <div>
-      <header>
+    <div className="bg-blue-50">
+      <Toaster position="top-center" reverseOrder={false} />
+      <header className="w-11/12 mx-auto bg-blue-50">
         <Navbar></Navbar>
       </header>
-      <main>
+      <main className="bg-blue-50 ">
         <Outlet></Outlet>
       </main>
-      <footer>
+      <footer className="bg-blue-50">
         <Footer></Footer>
       </footer>
-      <ToastContainer />
+      <Toaster />
     </div>
   );
 };

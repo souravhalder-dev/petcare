@@ -1,90 +1,16 @@
-import React, { useContext } from "react";
-import { Link } from "react-router";
-import { AuthContext } from "../AouthContex/AouthContex";
-import { updateProfile } from "firebase/auth";
+import React from "react";
+import { useLoaderData } from "react-router";
+import ServiceCard from "./ServiceCard"; // ✅ import your service card component
 
 const Services = () => {
-  const { singUpUser } = useContext(AuthContext);
-
-  const handalRegister = (event) => {
-    event.preventDefault();
-    const name = event.target.name.value;
-    const email = event.target.email.value;
-    const password = event.target.password.value;
-    const image = event.target.image.value;
-
-    singUpUser(email, password)
-      .then((result) => {
-        const profile = {
-          displayName: name,
-          photoURL: image,
-        };
-        updateProfile(result.user, profile);
-      })
-      .then(() => {
-        // console.log("User created and profile updated!");
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  };
+  const datas = useLoaderData();
+  console.log(datas);
 
   return (
-    <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mx-auto mt-50">
-      <h1 className="text-xl mx-auto font-bold">Register now!</h1>
-      <div className="card-body">
-        <form onSubmit={handalRegister}>
-          <fieldset className="fieldset">
-            <label className="label">Name</label>
-            <input
-              type="text"
-              name="name"
-              className="input input-bordered"
-              placeholder="Enter your name"
-              required
-            />
-
-            <label className="label">Image URL</label>
-            <input
-              type="text"
-              name="image"
-              className="input input-bordered"
-              placeholder="Enter image URL"
-            />
-
-            <label className="label">Email</label>
-            <input
-              type="email"
-              name="email"
-              className="input input-bordered"
-              placeholder="Enter your email"
-              required
-            />
-
-            <label className="label">Password</label>
-            <input
-              type="password"
-              name="password"
-              className="input input-bordered"
-              placeholder="Enter password"
-              required
-            />
-
-            <div>
-              <Link to="/forgot-password" className="link link-hover">
-                Forgot password?
-              </Link>
-            </div>
-
-            <button className="btn btn-neutral mt-4 w-full">Register</button>
-          </fieldset>
-        </form>
-        <div>
-          <p>
-            Already have an account? <Link to="/login">Login page</Link>
-          </p>
-        </div>
-      </div>
+    <div className="grid md:grid-cols-3 grid-cols-1 gap-4 w-11/12 mx-auto py-8">
+      {datas.map((data) => (
+        <ServiceCard key={data.id} data={data} />
+      ))}
     </div>
   );
 };

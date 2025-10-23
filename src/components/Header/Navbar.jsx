@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import "./Navbar.css";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../AouthContex/AouthContex";
 
@@ -13,11 +14,11 @@ const Navbar = () => {
       <li>
         <NavLink to={"/about"}>About</NavLink>
       </li>
+      <li>
+        <NavLink to={"/services"}>Services</NavLink>
+      </li>
       {user && (
         <>
-          <li>
-            <NavLink to={"/services"}>Services</NavLink>
-          </li>
           <li>
             <NavLink to={"/myprofile"}>My Profile</NavLink>
           </li>
@@ -64,17 +65,31 @@ const Navbar = () => {
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <div className="navbar-end">
-        {user ? (
-          <p onClick={singOut} className="btn">
-            logout
-          </p>
-        ) : (
-          <p>
-            <Link to={"/login"} className="btn">
-              login
-            </Link>{" "}
-          </p>
-        )}
+        <div className="mr-4 flex ">
+          {user && (
+            <>
+              <img
+                className="w-[30px] mr-3 h-[30px] rounded-2xl"
+                src={user.photoURL}
+                alt=""
+              />{" "}
+              {user.displayName}
+            </>
+          )}
+        </div>
+        <div>
+          {user ? (
+            <p onClick={singOut} className="btn">
+              logout
+            </p>
+          ) : (
+            <p>
+              <Link to={"/login"} className="btn">
+                login
+              </Link>{" "}
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "title": "Keep Pets Warm Indoors",
+    "image": "https://i.ibb.co/khmdZ9N/pet-warm-blanket.jpg",
+    "description": "Cold weather can be dangerous for pets. Keep them indoors as much as possible and provide a warm, cozy bed away from cold floors or drafts.",
+    "tips": [
+      "Use thick blankets or heated pet pads for extra warmth.",
+      "Keep your pet’s bed off the cold floor and near warm areas.",
+      "Close windows and doors to block cold air drafts.",
+      "Dress small or short-haired pets in soft sweaters or jackets.",
+      "Never let pets sleep directly on cold tiles or concrete.",
+      "Provide an insulated shelter for outdoor pets if necessary.",
+      "Check the room temperature to ensure it’s comfortable for them."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Protect Paws from Ice and Salt",
+    "image": "https://i.ibb.co/ThfMyZk/dog-boots.jpg",
+    "description": "Snow, ice, and salt can damage your pet’s paw pads. Always protect their paws during winter walks.",
+    "tips": [
+      "Use pet-safe boots to protect paws from ice and chemicals.",
+      "Trim the fur between paw pads to prevent ice buildup.",
+      "Wipe paws with a warm, damp cloth after outdoor walks.",
+      "Apply pet paw balm before heading outside.",
+      "Avoid walking on salted roads or icy sidewalks.",
+      "Check paws for cracks or irritation daily.",
+      "Dry their paws thoroughly to prevent infections."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Avoid Frostbite and Hypothermia",
+    "image": "https://i.ibb.co/NZ4LHK1/cat-cold.jpg",
+    "description": "Never leave pets outside for long periods in freezing temperatures. Watch for early signs of frostbite or shivering.",
+    "tips": [
+      "Limit outdoor time to just a few minutes during extreme cold.",
+      "Wrap your pet in a warm towel if they start shivering.",
+      "Check ears, paws, and tails for pale or bluish skin (signs of frostbite).",
+      "Never bathe your pet in cold water during winter.",
+      "Dry your pet completely if they get wet from snow.",
+      "Provide a cozy blanket immediately after walks.",
+      "Call a vet if your pet seems weak or disoriented from the cold."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Maintain Proper Nutrition",
+    "image": "https://i.ibb.co/MnHtj5M/pet-food-winter.jpg",
+    "description": "During cold weather, pets may need extra calories to stay warm and active. Adjust their diet accordingly.",
+    "tips": [
+      "Feed nutritious meals rich in proteins and healthy fats.",
+      "Ensure your pet’s water bowl is not frozen.",
+      "Serve lukewarm food and water instead of cold ones.",
+      "Avoid overfeeding indoor pets with low activity levels.",
+      "Give healthy treats to support energy needs.",
+      "Consult your vet before making diet changes.",
+      "Keep consistent feeding times to maintain energy balance."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Keep Them Active Indoors",
+    "image": "https://i.ibb.co/x8RzLpN/indoor-pet-play.jpg",
+    "description": "When it’s too cold to go outside, indoor play keeps pets healthy and happy.",
+    "tips": [
+      "Play short games like fetch, tug-of-war, or hide and seek.",
+      "Use puzzle feeders or treat-dispensing toys for mental exercise.",
+      "Teach new tricks to stimulate your pet’s brain.",
+      "Create a mini obstacle course with cushions and boxes.",
+      "Rotate toys to keep your pet interested and active.",
+      "Encourage movement with light stretching or gentle training.",
+      "Spend quality time daily to reduce stress and boredom."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Be Cautious with Winter Chemicals",
+    "image": "https://i.ibb.co/k6cF6F4/antifreeze-pet.jpg",
+    "description": "Antifreeze and de-icing chemicals are toxic to pets. Even small amounts can be deadly if ingested.",
+    "tips": [
+      "Store antifreeze and chemicals out of pets’ reach.",
+      "Clean any spills immediately using paper towels and soap.",
+      "Wipe your pet’s paws after walking on treated surfaces.",
+      "Avoid parking spots with leaked fluids on the ground.",
+      "Use pet-safe ice melts instead of harsh chemicals.",
+      "Watch for signs of poisoning like drooling or vomiting.",
+      "Call your vet right away if ingestion is suspected."
+    ]
+  }
+]
